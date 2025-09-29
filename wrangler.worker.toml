@@ -1,0 +1,10 @@
+name = "college-football-dashboard-worker"
+main = ".open-next/worker.js"
+compatibility_date = "2025-09-28"
+compatibility_flags = [ "nodejs_compat", "global_fetch_strictly_public" ]
+
+[env.preview]
+name = "college-football-dashboard-worker-preview"
+
+[vars]
+# Placeholder for future runtime env vars (none needed currently)

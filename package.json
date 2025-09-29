@@ -1,0 +1,38 @@
+{
+  "name": "college-football-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev --proxy 3000 -- next dev",
+    "build": "next build",
+    "build:cf": "open-next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "CFB_API_KEY=$CFB_API_KEY tsx src/lib/__tests__/api.integration.test.ts",
+    "test:all": "tsx --test",
+    "deploy": "wrangler pages deploy .open-next/assets",
+    "deploy:preview": "npm run build:cf && wrangler pages deploy .open-next/assets --branch preview --commit-dirty true",
+    "deploy:worker": "npm run build:cf && wrangler deploy -c wrangler.worker.toml",
+    "deploy:worker:preview": "npm run build:cf && wrangler deploy -c wrangler.worker.toml --env preview"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@opennextjs/cloudflare": "^1.9.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5",
+    "wrangler": "^4.40.2"
+  }
+}
